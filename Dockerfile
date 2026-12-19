@@ -15,7 +15,7 @@
 # =============================================================================
 
 # ── The Radicle release ──────────────────────────────────────────────────────
-FROM docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 AS radicle
+FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS radicle
 # The version and the sha256 of its x86_64-unknown-linux-musl tarball move together; the sum is the one published beside the tarball.
 ARG RADICLE_VERSION=1.10.3
 ARG RADICLE_SHA256=3d78e3ffc17f9e6eca7fcd3acc439f2252060532eb457cf17f2747fed4cc6751
@@ -29,7 +29,7 @@ RUN wget -q -O radicle.tar.xz "https://files.radicle.dev/releases/${RADICLE_VERS
  && ls /out/bin
 
 # ── The HTTP daemon ──────────────────────────────────────────────────────────
-FROM docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 AS httpd
+FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS httpd
 # radicle-httpd is released on its own (files.radicle.dev/releases/radicle-httpd), signed by a different key from the node's. 0.30.0 was chosen on 2026-12-19: its detached signature
 # verifies with `ssh-keygen -Y check-novalidate -n file` against the key the download page lists for the daemon (SHA256:s/6EWLSAoeZWREZxj8vr6FtM6NaDjWhwsGB80eoaSzs), and the sum below is
 # the one published beside the tarball. 0.31.0 (2026-11-09) was signed by a key the page does not list yet, so it waits.
@@ -62,7 +62,7 @@ RUN cargo install --git https://github.com/meddleware-org/ci-adapter --rev "${CI
  && strip /out/bin/ci-adapter
 
 # ── Runtime ──────────────────────────────────────────────────────────────────
-FROM docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 
 ARG VERSION=dev
 ARG VENDOR="Meddleware"
